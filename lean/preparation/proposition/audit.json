@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N = 0 the interval is empty, and at N = 1 it is {1}.",
+      "clause": "ambient-domain",
+      "conclusion": "The interval contains the distinct integers 1 through N.",
+      "definitions": "Membership in Finset.Icc is the conjunction of the inclusive endpoint inequalities.",
+      "dependencies": "Mathlib finite intervals over ℤ and coercion ℕ → ℤ.",
+      "hypotheses": "N determines the ambient interval and subset eligibility.",
+      "nonvacuity": "Every N ≥ 1 admits 1 and N as endpoints.",
+      "quantifiers": "For each natural N, a candidate element a is eligible exactly when 1 ≤ a ≤ (N : ℤ).",
+      "scope_and_credit": "Matches the set H in Agama's Conjecture 4.1 and the integer interval in §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set fails: no integer b satisfies 1 = b * 0. Positive interval elements give strictly positive sums for nonempty A.",
+      "clause": "integer-completeness",
+      "conclusion": "Precisely the complete subsets satisfy the divisibility test.",
+      "definitions": "The expression sum ∣ product in ℤ means product = sum * b, which equals b * sum.",
+      "dependencies": "Mathlib finset sum and prod with the identity map and divisibility in ℤ.",
+      "hypotheses": "A is a finite set of integers by its type. Interval membership is enforced by the surrounding powerset.",
+      "nonvacuity": "A singleton passes with b = 1. The subset {1, 2}, available at N ≥ 2, fails since 3 does not divide 2.",
+      "quantifiers": "For each candidate finite A the filter asks for some b : ℤ.",
+      "scope_and_credit": "Implements Agama's Definition 3.1 exactly, including which side is multiplied by the integer witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is enumerated and fails the filter. The interval's singletons all contribute.",
+      "clause": "whole-powerset-count",
+      "conclusion": "agamaCompleteSetCount computes the total C(N) over all sizes.",
+      "definitions": "Finset.powerset enumerates all finite subsets. filter keeps exactly the complete ones and card returns a natural number.",
+      "dependencies": "Mathlib Finset.powerset, filter and card.",
+      "hypotheses": "Subset containment is the ambient restriction, and Definition 3.1 is the only filter.",
+      "nonvacuity": "For instance C(1) = 1 and C(2) = 2, as {1, 2} fails.",
+      "quantifiers": "Every subset of the interval is considered once at each N.",
+      "scope_and_credit": "Theorem 4.2 names the total count. Its proof counts a subclass for a lower bound, and Remark 4.4 describes a sample space of all 2^N subsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib totalizes Real.log. Finite initial values have no effect on the eventual inequality. Fixed conventional bases greater than one also give the same asymptotic order.",
+      "clause": "asymptotic-upper-bound",
+      "conclusion": "The asserted proposition is the upper bound for the full count with the exact comparison order in Conjecture 4.1.",
+      "definitions": "The coefficient compares the real cast of the cardinality with N times the natural logarithm of N times the natural logarithm of that logarithm.",
+      "dependencies": "Mathlib Asymptotics.IsBigO, Filter.atTop, Real.log and the real norm.",
+      "hypotheses": "The eventual inequality is at natural-number atTop. Its threshold can be taken large enough for both logarithms to be positive.",
+      "nonvacuity": "The comparison function is positive for naturals N ≥ 3 and the quantifier covers an unbounded tail.",
+      "quantifiers": "A single positive constant c and a natural threshold K suffice for all naturals N ≥ K, using Mathlib's positive-constant characterization of IsBigO.",
+      "scope_and_credit": "This is Agama's original affirmative conjecture. The independent later disproof addresses its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd7be1c249bf5d0713693705c0a5adc8abe348089e56141d8070c829250da29f",
+  "repository": "lean4human/L4H-20261207-222046-A1ED-AgamaCompleteSetsConjecture41",
+  "reviewer_operation": "site-review-klDbCu6B3FWZnjXQeGtIohDTwmejHQkcPeNwpmNqq7U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed arXiv version and checked the journal edition. Definition 3.1 reads “Let A := {a₁, a₂, …, aₙ} be a finite set of integers. Then A is said to be complete in ℤ if there exists some b ∈ ℤ such that ∏ᵢ₌₁ⁿ aᵢ = b ∑ᵢ₌₁ⁿ aᵢ.” Conjecture 4.1 reads “Let C(N) be the number of complete subsets of the set H := {1, 2, …, N}. Then C(N) = O(N(log N)(log log N)).” Theorem 4.2 calls C(N) the total count, and Remark 4.4 divides by the total number 2^N of subsets and takes N → ∞. The four audited clauses account for the integer interval, the integer witness condition, the count over all sizes and the eventual upper bound. The separate lower bound and probabilistic consequence are context for this conjecture.",
+  "source_digest": "222829d23f950d258761da8b91be2f83b148a6928759899db7e41e079cc18ad9",
+  "target_id": "proposition"
+}
