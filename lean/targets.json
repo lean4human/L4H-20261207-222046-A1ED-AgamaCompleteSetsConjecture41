@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-222046-A1ED-AgamaCompleteSetsConjecture41",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C(N)$ count the subsets $A$ of $\\{1,2,\\ldots,N\\}$ for which $\\sum_{a\\in A}a$ divides $\\prod_{a\\in A}a$ in $\\mathbb Z$. The conjecture asserts that $C(N)=O(N\\log N\\log\\log N)$ as $N\\to\\infty$ through the natural numbers.",
+          "title": "Agama’s Conjecture 4.1 in Complete Sets on counting complete subsets",
+          "value": "The conjecture asks whether the lower bound of order $N\\log N$ in Agama’s Theorem 4.2 can be complemented by an upper bound with just an extra $\\log\\log N$ factor for the entire collection of complete subsets."
+        },
+        "zh": {
+          "statement": "设 $C(N)$ 为 $\\{1,2,\\ldots,N\\}$ 中满足 $\\sum_{a\\in A}a$ 在 $\\mathbb Z$ 中整除 $\\prod_{a\\in A}a$ 的子集 $A$ 的个数。猜想断言，当自然数 $N\\to\\infty$ 时，$C(N)=O(N\\log N\\log\\log N)$。",
+          "title": "Agama《Complete Sets》猜想 4.1：完备子集的计数",
+          "value": "Agama 的定理 4.2 给出了 $N\\log N$ 量级的下界。这个猜想问，计入所有完备子集后，能否仅多乘一个 $\\log\\log N$ 因子就得到上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Theophilus Agama"
+        ],
+        "locator": "arXiv:1802.05124v2, Definition 3.1 (p. 2) and Conjecture 4.1 (p. 6). Journal edition, pp. 818 and 823.",
+        "path": "README.md",
+        "prior_credit": "Theophilus Agama proposed the upper bound in 2018 and gave the lower bound C(N) ≫ N log N in Theorem 4.2. The public TrureTuring refutation was posted by loning on 1 December 2026 in issue #37647, crediting the complementary-pair construction to the GPT Pro search seat. The draft companion PR #37690 gives the formal negation of the original bound. The proof comment also derives a refutation from the classical distinct-partition asymptotic via an injection. Priority for the complementary-pair construction remains unresolved.",
+        "revision": "a4fd0775f27dccb4ddbbc32ccb34a9edd27102e2",
+        "sha256": "222829d23f950d258761da8b91be2f83b148a6928759899db7e41e079cc18ad9"
+      },
+      "state": "preparing",
+      "target_digest": "f7715ec678c711037b86d0bc5c76abd36167fd39154df255ca3ced6987ad60e8"
+    }
+  }
 }
