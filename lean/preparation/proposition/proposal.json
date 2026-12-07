@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$\\{1,2,\\ldots,N\\}$",
+      "id": "ambient-domain",
+      "lean_fragment": "Finset.Icc (1 : ℤ) (N : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sum_{a\\in A}a$ divides $\\prod_{a\\in A}a$ in $\\mathbb Z$",
+      "id": "integer-completeness",
+      "lean_fragment": "A.sum (fun a => a) ∣ A.prod (fun a => a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C(N)$ count the subsets $A$",
+      "id": "whole-powerset-count",
+      "lean_fragment": "((Finset.Icc (1 : ℤ) (N : ℤ)).powerset.filter\n    (fun A => A.sum (fun a => a) ∣ A.prod (fun a => a))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C(N)=O(N\\log N\\log\\log N)$ as $N\\to\\infty$ through the natural numbers.",
+      "id": "asymptotic-upper-bound",
+      "lean_fragment": "Asymptotics.IsBigO Filter.atTop\n    (fun N : ℕ => (agamaCompleteSetCount N : ℝ))\n    (fun N : ℕ => (N : ℝ) * Real.log N * Real.log (Real.log N))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a4fd0775f27dccb4ddbbc32ccb34a9edd27102e2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the original upper-bound conjecture, with the ambient interval, admissibility predicate, integer count and real eventual comparison made explicit.",
+      "credit": "Theophilus Agama stated the conjecture in Complete Sets, arXiv:1802.05124v2 (2018), and retained it in the 2020 journal version. The later TrureTuring refutation was posted by loning on issue #37647 and credits the complementary-pair construction to the GPT Pro search seat.",
+      "motivation": "Theorem 4.2 obtains a lower bound of order N log N by counting certain homogeneous arithmetic progressions. Conjecture 4.1 asks for an upper bound for the full count with an extra log log N factor on that scale.",
+      "statement": "Let $C(N)$ count the subsets $A$ of $\\{1,2,\\ldots,N\\}$ for which $\\sum_{a\\in A}a$ divides $\\prod_{a\\in A}a$ in $\\mathbb Z$. The conjecture asserts that $C(N)=O(N\\log N\\log\\log N)$ as $N\\to\\infty$ through the natural numbers.",
+      "title": "Agama’s Conjecture 4.1 in Complete Sets on counting complete subsets"
+    },
+    "zh": {
+      "contribution": "Lean 命题陈述原猜想的上界，明确了整数闭区间、完备性判据、子集计数和实值渐近比较。",
+      "credit": "Theophilus Agama 在 2018 年的 arXiv:1802.05124v2 版《Complete Sets》中提出这一猜想，2020 年期刊版沿用。loning 后续在 TrureTuring #37647 发表否证，并将互补配对构造归功于 GPT Pro 搜索席。",
+      "motivation": "定理 4.2 通过计数某些齐次等差数列得到 N log N 量级的下界。猜想 4.1 问全体完备子集的计数能否在这一尺度上再乘一个 log log N 得到上界。",
+      "statement": "设 $C(N)$ 为 $\\{1,2,\\ldots,N\\}$ 中满足 $\\sum_{a\\in A}a$ 在 $\\mathbb Z$ 中整除 $\\prod_{a\\in A}a$ 的子集 $A$ 的个数。猜想断言，当自然数 $N\\to\\infty$ 时，$C(N)=O(N\\log N\\log\\log N)$。",
+      "title": "Agama《Complete Sets》猜想 4.1：完备子集的计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-222046-A1ED-AgamaCompleteSetsConjecture41",
+  "review_scope": {
+    "boundary_cases": "N = 0 gives the empty interval. The empty subset has sum 0 and product 1, so it is excluded. Each singleton in the interval contributes with witness 1. The conventional natural logarithms are positive in the comparison for sufficiently large N, and atTop ignores finite initial values where the classical iterated logarithm is undefined or its sign differs.",
+    "correspondence": {
+      "conclusion": "The target asserts that the real-valued count satisfies the original O(N(log N)(log log N)) upper bound at natural-number atTop. It preserves the affirmative proposition formulated by Agama.",
+      "correspondence": "The source uses the count of complete subsets of {1, …, N}. The Lean predicate applies precisely to that powerset, and IsBigO uses the norm inequality on one natural-number tail. The eventual positive comparison function makes the norm formulation the real upper bound.",
+      "definitions": "Finset.Icc fixes the inclusive integer interval. Its powerset enumerates each finite set of elements once. Integer divisibility means the product is the sum times an integer, equivalent by commutativity to Agama's displayed formula. Filtering and taking card gives C(N).",
+      "hypotheses": "The parameter N runs through natural numbers, as indicated by the initial integer interval and the limit in Remark 4.4. Each counted A is a subset of that interval and must satisfy Definition 3.1. The big-O assertion has an eventual threshold and a single constant.",
+      "reviewer": "site-review-klDbCu6B3FWZnjXQeGtIohDTwmejHQkcPeNwpmNqq7U",
+      "scope": "Definition 3.1 and the complete Conjecture 4.1. Theorem 4.2 and Remark 4.4 give the lower-bound context and the limiting regime. Agama's separate conjectures and closing questions concern other mathematical claims.",
+      "source_statement": "Agama, Complete Sets, arXiv:1802.05124v2, Definition 3.1 (p. 2) and Conjecture 4.1 (p. 6), transcribed in Unicode: “Let A := {a₁, a₂, …, aₙ} be a finite set of integers. Then A is said to be complete in ℤ if there exists some b ∈ ℤ such that ∏ᵢ₌₁ⁿ aᵢ = b ∑ᵢ₌₁ⁿ aᵢ.” “Let C(N) be the number of complete subsets of the set H := {1, 2, …, N}. Then C(N) = O(N(log N)(log log N)).” The same clauses appear on pp. 818 and 823 of the 2020 journal edition."
+    },
+    "dependencies": "Target.lean imports Mathlib for integer finite intervals, finset powerset and big operators, integer divisibility, Real.log, and asymptotic filters. The frozen statement uses no TrureTuring declaration.",
+    "domains": "N : ℕ, interval elements and their sums, products and divisibility witnesses in ℤ, subsets as Finset ℤ, cardinality in ℕ, and asymptotic functions with codomain ℝ.",
+    "nonvacuity": "For each N ≥ 1 all N distinct singletons are counted. The filter atTop on ℕ has a nonempty tail beyond every natural threshold, and its comparison function is eventually positive.",
+    "preparer": "site-publication-a4fd0775f27dccb4ddbbc32ccb34a9edd27102e2",
+    "reviewer": "site-review-klDbCu6B3FWZnjXQeGtIohDTwmejHQkcPeNwpmNqq7U",
+    "source_sha256": "222829d23f950d258761da8b91be2f83b148a6928759899db7e41e079cc18ad9",
+    "target_digest": "f7715ec678c711037b86d0bc5c76abd36167fd39154df255ca3ced6987ad60e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Theophilus Agama"
+    ],
+    "locator": "arXiv:1802.05124v2, Definition 3.1 (p. 2) and Conjecture 4.1 (p. 6). Journal edition, pp. 818 and 823.",
+    "path": "README.md",
+    "prior_credit": "Theophilus Agama proposed the upper bound in 2018 and gave the lower bound C(N) ≫ N log N in Theorem 4.2. The public TrureTuring refutation was posted by loning on 1 December 2026 in issue #37647, crediting the complementary-pair construction to the GPT Pro search seat. The draft companion PR #37690 gives the formal negation of the original bound. The proof comment also derives a refutation from the classical distinct-partition asymptotic via an injection. Priority for the complementary-pair construction remains unresolved.",
+    "revision": "a4fd0775f27dccb4ddbbc32ccb34a9edd27102e2",
+    "sha256": "222829d23f950d258761da8b91be2f83b148a6928759899db7e41e079cc18ad9"
+  },
+  "source_digest": "222829d23f950d258761da8b91be2f83b148a6928759899db7e41e079cc18ad9",
+  "sources": {
+    "README.md": {
+      "sha256": "222829d23f950d258761da8b91be2f83b148a6928759899db7e41e079cc18ad9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The number of complete subsets of the inclusive integer interval [1,N].\nA subset is complete when its sum divides its product in ℤ. -/\ndef agamaCompleteSetCount (N : ℕ) : ℕ :=\n  ((Finset.Icc (1 : ℤ) (N : ℤ)).powerset.filter\n    (fun A => A.sum (fun a => a) ∣ A.prod (fun a => a))).card\n\n/-- Agama's Conjecture 4.1 in Complete Sets. -/\ndef wishpool_target_prop : Prop :=\n  Asymptotics.IsBigO Filter.atTop\n    (fun N : ℕ => (agamaCompleteSetCount N : ℝ))\n    (fun N : ℕ => (N : ℝ) * Real.log N * Real.log (Real.log N))\n",
+    "state": "preparing",
+    "target_digest": "f7715ec678c711037b86d0bc5c76abd36167fd39154df255ca3ced6987ad60e8"
+  },
+  "target_id": "proposition"
+}
